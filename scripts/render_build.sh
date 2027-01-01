@@ -19,7 +19,7 @@ fi
 
 echo "==> Node $(node -v) / npm $(npm -v)"
 echo "==> Installing frontend dependencies & building dist/..."
-npm install --no-audit --no-fund
+npm install --no-audit --no-fund --legacy-peer-deps
 npm run build
 
 echo "==> Cleaning build caches to save disk/memory..."
