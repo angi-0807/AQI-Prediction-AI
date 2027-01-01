@@ -1,0 +1,542 @@
+{
+  "generated_at": "2027-01-01T10:42:49.681739+00:00",
+  "data_source": {
+    "name": "Central Pollution Control Board (CPCB) India \u2014 Daily Station & City AQI Archives",
+    "mirror": "https://github.com/Vonter/india-cpcb-aqi (ODbL, sourced from airquality.cpcb.gov.in)",
+    "license": "Open Database License (ODbL 1.0) / CPCB Public Repository",
+    "note": "Contains genuine observed measurements only. No external prediction APIs or synthetic rows used."
+  },
+  "target_date_range": {
+    "start": "2019-01-01",
+    "end": "2026-11-30"
+  },
+  "actual_date_range": {
+    "start": "2019-01-01",
+    "end": "2026-11-30"
+  },
+  "raw_station_records_filtered": 405995,
+  "station_duplicates_removed": 0,
+  "aqi_duplicates_removed": 0,
+  "merged_duplicates_removed": 0,
+  "original_city_day_rows": 34013,
+  "cleaned_row_count": 34011,
+  "rows_dropped_missing_target_or_sparse_pollutants": 2,
+  "imputation_policy": "Raw missing values are preserved in india_aqi_cleaned.csv. Median imputation is fit strictly on the chronological training split only during model training to prevent any validation/test data leakage.",
+  "available_cities": [
+    "Ahmedabad",
+    "Bengaluru",
+    "Bhopal",
+    "Chennai",
+    "Delhi",
+    "Hyderabad",
+    "Jaipur",
+    "Kolkata",
+    "Lucknow",
+    "Mumbai",
+    "Patna",
+    "Pune"
+  ],
+  "missing_requested_cities": [],
+  "num_cities": 12,
+  "missing_before_cleaning": {
+    "PM2.5": 11,
+    "PM10": 1178,
+    "NO2": 38,
+    "SO2": 65,
+    "CO": 9,
+    "O3": 47,
+    "NH3": 2815,
+    "Temp": 3816,
+    "Humidity": 1003,
+    "WindSpeed": 259,
+    "AQI": 0
+  },
+  "missing_pct_before_cleaning": {
+    "PM2.5": 0.03,
+    "PM10": 3.46,
+    "NO2": 0.11,
+    "SO2": 0.19,
+    "CO": 0.03,
+    "O3": 0.14,
+    "NH3": 8.28,
+    "Temp": 11.22,
+    "Humidity": 2.95,
+    "WindSpeed": 0.76,
+    "AQI": 0.0
+  },
+  "station_missing_before_aggregation": {
+    "PM2.5": {
+      "missing": 76360,
+      "total": 405995
+    },
+    "PM10": {
+      "missing": 85791,
+      "total": 405995
+    },
+    "NO2": {
+      "missing": 71773,
+      "total": 405995
+    },
+    "SO2": {
+      "missing": 98126,
+      "total": 405995
+    },
+    "CO": {
+      "missing": 74296,
+      "total": 405995
+    },
+    "O3": {
+      "missing": 83854,
+      "total": 405995
+    },
+    "NH3": {
+      "missing": 124613,
+      "total": 405995
+    },
+    "Temp": {
+      "missing": 172925,
+      "total": 405995
+    },
+    "Humidity": {
+      "missing": 117501,
+      "total": 405995
+    },
+    "WindSpeed": {
+      "missing": 124926,
+      "total": 405995
+    }
+  },
+  "outliers_flagged_physical_bounds": {
+    "PM2.5": 0,
+    "PM10": 0,
+    "NO2": 0,
+    "SO2": 0,
+    "CO": 0,
+    "O3": 0,
+    "NH3": 0,
+    "Temp": 237,
+    "Humidity": 14,
+    "WindSpeed": 334,
+    "AQI": 0
+  },
+  "physical_bounds": {
+    "PM2.5": [
+      0.0,
+      1200.0
+    ],
+    "PM10": [
+      0.0,
+      1800.0
+    ],
+    "NO2": [
+      0.0,
+      500.0
+    ],
+    "SO2": [
+      0.0,
+      500.0
+    ],
+    "CO": [
+      0.0,
+      50.0
+    ],
+    "O3": [
+      0.0,
+      500.0
+    ],
+    "NH3": [
+      0.0,
+      500.0
+    ],
+    "Temp": [
+      -5.0,
+      55.0
+    ],
+    "Humidity": [
+      0.0,
+      100.0
+    ],
+    "WindSpeed": [
+      0.0,
+      40.0
+    ],
+    "AQI": [
+      0.0,
+      500.0
+    ]
+  },
+  "pollutant_availability": {
+    "PM2.5": {
+      "available_rows": 34002,
+      "missing_rows": 9,
+      "availability_pct": 99.97,
+      "mean": 50.822,
+      "std": 42.205,
+      "min": 3.11,
+      "median": 39.34,
+      "max": 612.31
+    },
+    "PM10": {
+      "available_rows": 32835,
+      "missing_rows": 1176,
+      "availability_pct": 96.54,
+      "mean": 108.001,
+      "std": 72.803,
+      "min": 0.17,
+      "median": 90.108,
+      "max": 999.99
+    },
+    "NO2": {
+      "available_rows": 33975,
+      "missing_rows": 36,
+      "availability_pct": 99.89,
+      "mean": 25.655,
+      "std": 18.538,
+      "min": 1.29,
+      "median": 20.42,
+      "max": 289.77
+    },
+    "SO2": {
+      "available_rows": 33948,
+      "missing_rows": 63,
+      "availability_pct": 99.81,
+      "mean": 11.701,
+      "std": 14.18,
+      "min": 0.74,
+      "median": 8.329,
+      "max": 181.47
+    },
+    "CO": {
+      "available_rows": 34002,
+      "missing_rows": 9,
+      "availability_pct": 99.97,
+      "mean": 0.808,
+      "std": 0.417,
+      "min": 0.0,
+      "median": 0.73,
+      "max": 4.9
+    },
+    "O3": {
+      "available_rows": 33966,
+      "missing_rows": 45,
+      "availability_pct": 99.87,
+      "mean": 30.342,
+      "std": 16.098,
+      "min": 1.51,
+      "median": 26.87,
+      "max": 158.98
+    },
+    "NH3": {
+      "available_rows": 31198,
+      "missing_rows": 2813,
+      "availability_pct": 91.73,
+      "mean": 22.292,
+      "std": 14.87,
+      "min": 0.04,
+      "median": 17.863,
+      "max": 208.46
+    },
+    "Temp": {
+      "available_rows": 30197,
+      "missing_rows": 3814,
+      "availability_pct": 88.79,
+      "mean": 26.378,
+      "std": 5.079,
+      "min": 2.08,
+      "median": 27.005,
+      "max": 47.1
+    },
+    "Humidity": {
+      "available_rows": 33008,
+      "missing_rows": 1003,
+      "availability_pct": 97.05,
+      "mean": 64.904,
+      "std": 17.883,
+      "min": 7.26,
+      "median": 67.67,
+      "max": 99.98
+    },
+    "WindSpeed": {
+      "available_rows": 33754,
+      "missing_rows": 257,
+      "availability_pct": 99.24,
+      "mean": 0.916,
+      "std": 0.78,
+      "min": 0.0,
+      "median": 0.788,
+      "max": 19.47
+    },
+    "AQI": {
+      "available_rows": 34011,
+      "missing_rows": 0,
+      "availability_pct": 100.0,
+      "mean": 117.823,
+      "std": 72.67,
+      "min": 19.0,
+      "median": 97.0,
+      "max": 494.0
+    }
+  },
+  "city_summary": {
+    "Ahmedabad": {
+      "rows": 2830,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 118.74,
+      "median_aqi": 113.0,
+      "max_aqi": 357.0,
+      "min_aqi": 30.0,
+      "max_stations": 9,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 4.63,
+        "NO2": 0.0,
+        "SO2": 1.13,
+        "CO": 0.18,
+        "O3": 0.78,
+        "NH3": 33.39
+      }
+    },
+    "Bengaluru": {
+      "rows": 2888,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 74.82,
+      "median_aqi": 69.0,
+      "max_aqi": 172.0,
+      "min_aqi": 24.0,
+      "max_stations": 14,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 0.0,
+        "NO2": 0.0,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.0,
+        "NH3": 0.0
+      }
+    },
+    "Bhopal": {
+      "rows": 2589,
+      "start_date": "2019-09-18",
+      "end_date": "2026-11-30",
+      "avg_aqi": 117.03,
+      "median_aqi": 110.0,
+      "max_aqi": 392.0,
+      "min_aqi": 25.0,
+      "max_stations": 3,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.12,
+        "PM10": 0.0,
+        "NO2": 1.04,
+        "SO2": 0.0,
+        "CO": 0.12,
+        "O3": 0.0,
+        "NH3": 1.04
+      }
+    },
+    "Chennai": {
+      "rows": 2885,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 75.35,
+      "median_aqi": 68.0,
+      "max_aqi": 288.0,
+      "min_aqi": 24.0,
+      "max_stations": 9,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 5.82,
+        "NO2": 0.0,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.0,
+        "NH3": 0.14
+      }
+    },
+    "Delhi": {
+      "rows": 2889,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 201.58,
+      "median_aqi": 184.0,
+      "max_aqi": 494.0,
+      "min_aqi": 41.0,
+      "max_stations": 59,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 0.0,
+        "NO2": 0.0,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.0,
+        "NH3": 0.0
+      }
+    },
+    "Hyderabad": {
+      "rows": 2888,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 82.27,
+      "median_aqi": 78.0,
+      "max_aqi": 193.0,
+      "min_aqi": 19.0,
+      "max_stations": 14,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 0.0,
+        "NO2": 0.0,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.0,
+        "NH3": 0.0
+      }
+    },
+    "Jaipur": {
+      "rows": 2888,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 122.62,
+      "median_aqi": 114.0,
+      "max_aqi": 364.0,
+      "min_aqi": 30.0,
+      "max_stations": 7,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 0.0,
+        "NO2": 0.0,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.0,
+        "NH3": 0.0
+      }
+    },
+    "Kolkata": {
+      "rows": 2886,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 109.57,
+      "median_aqi": 77.0,
+      "max_aqi": 419.0,
+      "min_aqi": 22.0,
+      "max_stations": 7,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 0.0,
+        "NO2": 0.0,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.0,
+        "NH3": 0.0
+      }
+    },
+    "Lucknow": {
+      "rows": 2888,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 144.11,
+      "median_aqi": 128.0,
+      "max_aqi": 447.0,
+      "min_aqi": 34.0,
+      "max_stations": 7,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 19.18,
+        "NO2": 0.0,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.0,
+        "NH3": 0.17
+      }
+    },
+    "Mumbai": {
+      "rows": 2885,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 101.06,
+      "median_aqi": 87.0,
+      "max_aqi": 381.0,
+      "min_aqi": 25.0,
+      "max_stations": 30,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 0.0,
+        "NO2": 0.17,
+        "SO2": 0.0,
+        "CO": 0.03,
+        "O3": 0.0,
+        "NH3": 5.2
+      }
+    },
+    "Patna": {
+      "rows": 2847,
+      "start_date": "2019-01-01",
+      "end_date": "2026-11-30",
+      "avg_aqi": 163.01,
+      "median_aqi": 138.0,
+      "max_aqi": 470.0,
+      "min_aqi": 30.0,
+      "max_stations": 6,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.0,
+        "PM10": 11.13,
+        "NO2": 0.14,
+        "SO2": 0.0,
+        "CO": 0.0,
+        "O3": 0.74,
+        "NH3": 11.13
+      }
+    },
+    "Pune": {
+      "rows": 2648,
+      "start_date": "2019-01-02",
+      "end_date": "2026-11-30",
+      "avg_aqi": 102.97,
+      "median_aqi": 94.0,
+      "max_aqi": 385.0,
+      "min_aqi": 19.0,
+      "max_stations": 8,
+      "missing_pollutants_pct": {
+        "PM2.5": 0.23,
+        "PM10": 0.23,
+        "NO2": 0.0,
+        "SO2": 1.17,
+        "CO": 0.0,
+        "O3": 0.08,
+        "NH3": 51.55
+      }
+    }
+  },
+  "category_distribution": {
+    "Satisfactory": 14330,
+    "Moderately Polluted": 11915,
+    "Good": 3539,
+    "Poor": 3093,
+    "Very Poor": 966,
+    "Severe": 168
+  },
+  "columns": [
+    "City",
+    "Date",
+    "PM2.5",
+    "PM10",
+    "NO2",
+    "SO2",
+    "CO",
+    "O3",
+    "NH3",
+    "Temp",
+    "Humidity",
+    "WindSpeed",
+    "Station_Count",
+    "AQI",
+    "Prominent_Pollutant",
+    "Year",
+    "Month",
+    "Day",
+    "DayOfWeek",
+    "DayOfYear",
+    "Season",
+    "AQI_Category"
+  ]
+}

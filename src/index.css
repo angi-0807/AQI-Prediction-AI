@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bauhaus-paper: #f5f3ed;
+  --color-bauhaus-surface: #eceae2;
+  --color-bauhaus-grey: #e6e4de;
+  --color-bauhaus-ink: #171717;
+  --color-bauhaus-muted: #5a5953;
+  --color-bauhaus-red: #e53935;
+  --color-bauhaus-yellow: #f4c430;
+  --color-bauhaus-blue: #2455a4;
+}
+
+@layer base {
+  html {
+    background-color: #f5f3ed;
+    color: #171717;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f5f3ed;
+    color: #171717;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2455a4;
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
