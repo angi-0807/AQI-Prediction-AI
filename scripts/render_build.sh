@@ -3,7 +3,7 @@ set -euo pipefail
 
 echo "==> Installing Python serving dependencies..."
 python -m pip install --upgrade pip
-pip install --no-cache-dir -r requirements-render.txt
+pip install --no-cache-dir -r requirements.txt
 
 echo "==> Ensuring Node.js is available to build frontend..."
 if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
